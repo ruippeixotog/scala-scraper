@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        jdk: [openjdk@1.17.0]
+        jdk: [17]
         scala: ['2.13', '3']
         include:
           - scala: '2.13'
@@ -20,10 +20,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v2
 
-      - name: Set up Scala
-        uses: olafurpg/setup-scala@v13
+      - name: Set up JDK
+        uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: ${{ matrix.jdk }}
+          cache: sbt
+
+      - name: Set up sbt
+        uses: sbt/setup-sbt@v1
 
       - name: Setup Tor
         uses: tor-actions/setup-tor@v1.0.0
